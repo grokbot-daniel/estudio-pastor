@@ -1,0 +1,48 @@
+---
+import { sitio } from '../data/contenido.js';
+import { conBase } from '../lib/rutas.js';
+
+const { portada, imagenes, areas } = sitio;
+---
+
+<section class="hero" id="inicio" aria-labelledby="titulo-portada">
+  <div class="hero-media">
+    <img
+      src={conBase(imagenes.portada.src)}
+      alt={imagenes.portada.alt}
+      width="1672"
+      height="941"
+    />
+  </div>
+  <div class="wrap hero-panel">
+    <p class="hero-kicker">{portada.antetitulo}</p>
+    <h1 id="titulo-portada">{portada.titulo}</h1>
+    <p class="hero-lugar">{portada.lugar}</p>
+    <div class="hero-actions">
+      {
+        portada.botones.map((boton) => (
+          <a
+            class:list={['btn', boton.estilo === 'principal' ? 'btn-principal' : 'btn-secundario']}
+            href={boton.ancla}
+          >
+            {boton.etiqueta}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+  <nav class="hero-areas" aria-label={portada.areasEtiqueta}>
+    <div class="wrap hero-areas-inner">
+      <p class="hero-areas-label">{portada.areasEtiqueta}</p>
+      <ul>
+        {
+          areas.listado.map((area) => (
+            <li>
+              <a href={`#area-${area.id}`}>{area.nombre}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+</section>

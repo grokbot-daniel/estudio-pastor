@@ -1,0 +1,43 @@
+---
+import { sitio } from '../data/contenido.js';
+import { conBase } from '../lib/rutas.js';
+
+const { estudio, imagenes } = sitio;
+const perfil = estudio.perfil;
+const mostrarRetratos = imagenes.mostrarRetratos;
+const destacados = perfil.titulos.filter((titulo) => titulo.destacado);
+const otros = perfil.titulos.filter((titulo) => !titulo.destacado);
+---
+
+<section class="section perfil" id="perfil" aria-labelledby="titulo-perfil">
+  <div class="wrap">
+    <div class:list={['perfil-layout', mostrarRetratos && 'has-portrait']}>
+      {
+        mostrarRetratos && (
+          <figure class="retrato-socio">
+            <img
+              src={conBase(imagenes.retratoSocio.src)}
+              alt={imagenes.retratoSocio.alt}
+              width={imagenes.retratoSocio.ancho}
+              height={imagenes.retratoSocio.alto}
+            />
+          </figure>
+        )
+      }
+      <div class="perfil-identidad">
+        <h2 id="titulo-perfil">{perfil.nombre}</h2>
+        <p class="perfil-cargo">{perfil.cargo}</p>
+      </div>
+      <div class="perfil-formacion">
+        <h3 class="formacion-titulo">{perfil.formacionTitulo}</h3>
+        <p class="universidad">{perfil.universidad}</p>
+        <ul class="perfil-destacados">
+          {destacados.map((titulo) => <li>{titulo.texto}</li>)}
+        </ul>
+        <ul class="perfil-otros">
+          {otros.map((titulo) => <li>{titulo.texto}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

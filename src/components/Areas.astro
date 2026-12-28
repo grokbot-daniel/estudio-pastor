@@ -1,0 +1,38 @@
+---
+import { sitio } from '../data/contenido.js';
+
+const { areas } = sitio;
+---
+
+<section class="section section-areas" id="areas-de-practica" aria-labelledby="titulo-areas">
+  <div class="wrap">
+    <div class="section-heading section-heading-split">
+      <div>
+        <p class="kicker">{areas.antetitulo}</p>
+        <h2 id="titulo-areas">{areas.titulo}</h2>
+      </div>
+      <p class="lead prosa">{areas.introduccion}</p>
+    </div>
+    <div class="areas-lista">
+      {
+        areas.listado.map((area, indice) => (
+          <article class="area-fila" id={`area-${area.id}`}>
+            <header class="area-cabeza">
+              <p class="area-index">{String(indice + 1).padStart(2, '0')}</p>
+              <h3>{area.nombre}</h3>
+              <p class="area-servicios-label">{areas.serviciosEtiqueta}</p>
+            </header>
+            <ul class="area-servicios">
+              {area.servicios.map((servicio, servicioIndice) => (
+                <li>
+                  <span>{String(servicioIndice + 1).padStart(2, '0')}</span>
+                  {servicio}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

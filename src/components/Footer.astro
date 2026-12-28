@@ -1,0 +1,26 @@
+---
+import { sitio } from '../data/contenido.js';
+import { conBase } from '../lib/rutas.js';
+
+const logo = sitio.imagenes.logo;
+const anio = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a class="footer-brand" href="#inicio">
+      <img
+        src={conBase(logo.src)}
+        alt={logo.alt}
+        width={logo.ancho}
+        height={logo.alto}
+      />
+    </a>
+    <div class="footer-meta">
+      <div class="footer-nombre">{sitio.nombre}</div>
+      <div>{sitio.pie.lugar}</div>
+      <div>© {anio} {sitio.nombre}</div>
+      <div><a href="#inicio">{sitio.pie.volver}</a></div>
+    </div>
+  </div>
+</footer>

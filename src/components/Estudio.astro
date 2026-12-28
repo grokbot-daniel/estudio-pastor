@@ -1,0 +1,15 @@
+---
+import { sitio } from '../data/contenido.js';
+
+const { estudio } = sitio;
+---
+
+<section class="section section-estudio" id="el-estudio" aria-labelledby="titulo-estudio">
+  <div class="wrap estudio-intro">
+    <div class="estudio-heading">
+      <p class="kicker">{estudio.antetitulo}</p>
+      <h2 id="titulo-estudio">{estudio.titulo}</h2>
+    </div>
+    <p class="lead estudio-lead prosa">{estudio.presentacion}</p>
+  </div>
+</section>

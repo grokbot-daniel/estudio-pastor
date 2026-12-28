@@ -1,0 +1,62 @@
+---
+import { sitio } from '../data/contenido.js';
+import { conBase } from '../lib/rutas.js';
+
+const logo = sitio.imagenes.logo;
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#inicio">
+      <img
+        src={conBase(logo.src)}
+        alt={logo.alt}
+        width={logo.ancho}
+        height={logo.alto}
+      />
+    </a>
+
+    <nav class="nav-desktop" aria-label="Principal">
+      {sitio.menu.map((item) => <a href={item.ancla}>{item.etiqueta}</a>)}
+    </nav>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="menu-movil"
+      data-menu-toggle
+    >
+      Menú
+    </button>
+  </div>
+
+  <nav class="nav-mobile wrap" id="menu-movil" aria-label="Principal" data-menu-panel>
+    {sitio.menu.map((item) => <a href={item.ancla}>{item.etiqueta}</a>)}
+  </nav>
+</header>
+
+<script>
+  const toggle = document.querySelector('[data-menu-toggle]');
+  const panel = document.querySelector('[data-menu-panel]');
+
+  if (toggle instanceof HTMLButtonElement && panel instanceof HTMLElement) {
+    const setOpen = (open) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      panel.classList.toggle('is-open', open);
+      toggle.textContent = open ? 'Cerrar' : 'Menú';
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    panel.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setOpen(false);
+    });
+  }
+</script>

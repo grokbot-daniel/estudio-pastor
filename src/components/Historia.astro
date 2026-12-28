@@ -1,0 +1,54 @@
+---
+import { sitio } from '../data/contenido.js';
+import { conBase } from '../lib/rutas.js';
+
+const { estudio, imagenes } = sitio;
+const historia = estudio.historia;
+const mostrarRetratos = imagenes.mostrarRetratos;
+---
+
+<section class="section section-historia" id="historia" aria-labelledby="titulo-historia">
+  <div class="wrap">
+    <div class="section-heading historia-heading">
+      <p class="kicker">{historia.antetitulo}</p>
+      <h2 id="titulo-historia">{historia.titulo}</h2>
+    </div>
+    <ol class="linea-tiempo">
+      {
+        historia.generaciones.map((generacion) => (
+          <li class:list={['tiempo-item', generacion.retrato && mostrarRetratos && 'tiempo-item-fundador']}>
+            <p class="tiempo-marca">
+              <span>{generacion.marca}</span>
+              {generacion.marcaNota && <small>{generacion.marcaNota}</small>}
+            </p>
+            <div class="tiempo-texto">
+              <h3>{generacion.nombre}</h3>
+              {generacion.fechas && <p class="tiempo-fechas">{generacion.fechas}</p>}
+              <p class="prosa">{generacion.texto}</p>
+              {
+                generacion.enlace && (
+                  <p class="tiempo-enlace">
+                    <a href={generacion.enlace.ancla}>{generacion.enlace.etiqueta}</a>
+                  </p>
+                )
+              }
+            </div>
+            {
+              generacion.retrato && mostrarRetratos && (
+                <figure class="retrato-fundador">
+                  <img
+                    src={conBase(imagenes.retratoFundador.src)}
+                    alt={imagenes.retratoFundador.alt}
+                    width={imagenes.retratoFundador.ancho}
+                    height={imagenes.retratoFundador.alto}
+                  />
+                  <figcaption>{historia.pieRetratoFundador}</figcaption>
+                </figure>
+              )
+            }
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
