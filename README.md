@@ -2,7 +2,7 @@
 
 Sitio estático de una sola página para [estudiopastor.com](https://estudiopastor.com), el estudio jurídico de Guayaquil con trayectoria desde 1900.
 
-Esta es la cuarta versión para revisión. No está publicada.
+Esta versión actualiza la formación académica de Rafael Pástor López y los datos de contacto.
 
 ## Requisitos
 
@@ -70,22 +70,21 @@ Las fuentes están incluidas en el proyecto, así que el sitio no depende de Goo
 
 ## Contacto mostrado en esta versión
 
-Para esta revisión se usan los últimos datos publicados del sitio anterior. **Ninguno está confirmado como actual:**
-
-- Dirección: Chimborazo 111 y 9 de Octubre, Edificio «El Morro», Piso 1, Of. 6, Guayaquil
-- Teléfonos: 2326061 y 2326355
+- Dirección: Dátiles 410 entre 4ta y 5ta, Urdesa Central
+- Ciudad: Guayaquil, Guayas, Ecuador
+- Mapa: enlace y mapa embebido de Google Maps en la sección Contacto
+- Teléfono: +593 99-948-0810
 - Correo: rafaelpastor@estudiopastor.com
 
 Siguen pendientes de confirmar, entre otros:
 
-1. Dirección actual de la oficina
-2. Teléfonos actuales, y si se publica un fax o un WhatsApp
-3. Correo actual, y si el dominio y el buzón siguen activos
-4. Cargo que debe mostrarse para Rafael Pástor López
-5. Si las cinco áreas y sus servicios siguen vigentes
-6. Si se muestra el registro profesional
-7. Si se usan los retratos, y si hay versiones de mejor calidad
-8. Portada definitiva
+1. Si se publica un fax o un WhatsApp
+2. Si el dominio y el buzón de correo siguen activos
+3. Cargo que debe mostrarse para Rafael Pástor López
+4. Si las cinco áreas y sus servicios siguen vigentes
+5. Si se muestra el registro profesional
+6. Si se usan los retratos, y si hay versiones de mejor calidad
+7. Portada definitiva
 
 Cuando un dato cambie, edítelo en `src/data/contenido.js`. El contacto usa enlaces `mailto:`; no hay formulario ni servidor.
 

@@ -947,64 +947,60 @@ a {
   color: #f3e6d4;
 }
 
-.universidad {
-  margin: 0 0 1.05rem;
-  font-size: 0.98rem;
-  font-weight: var(--weight-medium);
-  line-height: 1.5;
-  color: rgb(251 248 243 / 0.9);
-}
-
-.perfil-destacados {
-  display: grid;
-  gap: 0.75rem;
-  margin: 0 0 1.15rem;
-  padding: 0;
-  list-style: none;
-}
-
-.perfil-destacados li {
-  display: flex;
-  align-items: center;
-  min-height: 4.8rem;
-  padding: 1rem 1.05rem;
-  background: rgb(251 248 243 / 0.08);
-  border-left: 2px solid rgb(232 214 186 / 0.85);
-  font-family: var(--font-serif);
-  font-size: clamp(1.22rem, 1.8vw, 1.42rem);
-  font-weight: 400;
-  font-style: normal;
-  line-height: 1.28;
-  color: var(--color-ivory);
-}
-
-.perfil-otros {
+.perfil-titulos {
   display: grid;
   gap: 0;
-  margin: 0;
+  margin: 0.85rem 0 0;
   padding: 0;
   list-style: none;
   border-top: 1px solid rgb(251 248 243 / 0.14);
 }
 
-.perfil-otros li {
-  padding: 0.78rem 0;
+.perfil-titulos li {
+  padding: 0.82rem 0;
   border-bottom: 1px solid rgb(251 248 243 / 0.14);
-  font-size: 1rem;
-  font-weight: var(--weight-medium);
-  line-height: 1.5;
-  color: rgb(251 248 243 / 0.92);
 }
 
-@media (min-width: 760px) {
-  .perfil-destacados {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: stretch;
-  }
+.titulo-nombre {
+  display: block;
+  font-size: 1rem;
+  font-weight: var(--weight-medium);
+  line-height: 1.45;
+  color: rgb(251 248 243 / 0.94);
+}
 
-  .perfil-destacados li {
-    min-height: 5.6rem;
-  }
+.titulo-universidad {
+  display: block;
+  margin-top: 0.22rem;
+  font-size: 0.86rem;
+  font-weight: var(--weight-body);
+  line-height: 1.45;
+  color: rgb(251 248 243 / 0.7);
+}
+
+.perfil-titulos li.es-destacado {
+  margin: 0.85rem 0;
+  padding: 1rem 1.05rem;
+  background: rgb(251 248 243 / 0.08);
+  border-bottom: 0;
+  border-left: 2px solid rgb(232 214 186 / 0.85);
+}
+
+.perfil-titulos li.es-destacado .titulo-nombre {
+  font-family: var(--font-serif);
+  font-size: clamp(1.22rem, 1.8vw, 1.42rem);
+  font-weight: 400;
+  line-height: 1.28;
+  color: var(--color-ivory);
+}
+
+.perfil-titulos li.es-destacado .titulo-universidad {
+  margin-top: 0.4rem;
+  color: rgb(243 230 212 / 0.82);
+}
+
+.perfil-titulos li.es-destacado + li {
+  border-top: 0;
 }
 
 @media (min-width: 860px) {
@@ -1083,6 +1079,42 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem 1.1rem;
+}
+
+.contacto-mapa-enlace {
+  margin: 0.4rem 0 0;
+}
+
+.contacto-mapa-enlace a {
+  font-size: 0.95rem;
+  font-weight: var(--weight-medium);
+  color: var(--color-burgundy);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.contacto-mapa {
+  margin-top: 2.1rem;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  background: var(--color-cream);
+}
+
+.contacto-mapa iframe {
+  display: block;
+  width: 100%;
+  height: 17.5rem;
+  border: 0;
+}
+
+@media (max-width: 767px) {
+  .contacto-mapa {
+    margin-top: 1.7rem;
+  }
+
+  .contacto-mapa iframe {
+    height: 14.5rem;
+  }
 }
 
 @media (min-width: 860px) {

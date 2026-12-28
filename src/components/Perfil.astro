@@ -5,8 +5,6 @@ import { conBase } from '../lib/rutas.js';
 const { estudio, imagenes } = sitio;
 const perfil = estudio.perfil;
 const mostrarRetratos = imagenes.mostrarRetratos;
-const destacados = perfil.titulos.filter((titulo) => titulo.destacado);
-const otros = perfil.titulos.filter((titulo) => !titulo.destacado);
 ---
 
 <section class="section perfil" id="perfil" aria-labelledby="titulo-perfil">
@@ -30,13 +28,16 @@ const otros = perfil.titulos.filter((titulo) => !titulo.destacado);
       </div>
       <div class="perfil-formacion">
         <h3 class="formacion-titulo">{perfil.formacionTitulo}</h3>
-        <p class="universidad">{perfil.universidad}</p>
-        <ul class="perfil-destacados">
-          {destacados.map((titulo) => <li>{titulo.texto}</li>)}
-        </ul>
-        <ul class="perfil-otros">
-          {otros.map((titulo) => <li>{titulo.texto}</li>)}
-        </ul>
+        <ol class="perfil-titulos">
+          {
+            perfil.titulos.map((titulo) => (
+              <li class:list={[titulo.destacado && 'es-destacado']}>
+                <span class="titulo-nombre">{titulo.texto}</span>
+                <span class="titulo-universidad">{titulo.universidad}</span>
+              </li>
+            ))
+          }
+        </ol>
       </div>
     </div>
   </div>

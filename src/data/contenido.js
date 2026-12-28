@@ -102,16 +102,35 @@ export const sitio = {
       nombre: 'Rafael Pástor López',
       cargo: 'Abogado. Socio de Estudio Jurídico Pástor & Asociados.',
       formacionTitulo: 'Formación académica',
-      universidad: 'Universidad Católica de Santiago de Guayaquil',
+      // Orden inverso: del título más reciente al más antiguo.
       titulos: [
-        { texto: 'Magíster en Derecho Procesal (2015)', destacado: true },
-        { texto: 'Especialista en Derecho Procesal (2010)' },
+        {
+          texto: 'Magíster en Derecho Procesal (2015)',
+          universidad: 'Universidad Católica de Santiago de Guayaquil',
+          destacado: true,
+        },
+        {
+          texto: 'Especialista en Derecho Procesal (2010)',
+          universidad: 'Universidad Católica de Santiago de Guayaquil',
+        },
+        {
+          texto: 'Especialista en Derecho Tributario (2010)',
+          universidad: 'Universidad de Castilla-La Mancha, Toledo, España',
+        },
         {
           texto:
             'Especialista en Propiedad Intelectual con mención en Derecho de Autor y Propiedad Industrial (2007)',
+          universidad: 'Universidad Católica de Santiago de Guayaquil',
         },
-        { texto: 'Diploma Superior en Propiedad Intelectual (2007)' },
-        { texto: 'Abogado de los Tribunales y Juzgados de la República (1981)', destacado: true },
+        {
+          texto: 'Diploma Superior en Propiedad Intelectual (2007)',
+          universidad: 'Universidad Católica de Santiago de Guayaquil',
+        },
+        {
+          texto: 'Abogado de los Tribunales y Juzgados de la República (1981)',
+          universidad: 'Universidad Católica de Santiago de Guayaquil',
+          destacado: true,
+        },
       ],
     },
   },
@@ -178,9 +197,12 @@ export const sitio = {
       '¿Tiene una consulta jurídica? Escríbanos y le responderemos a la brevedad.',
     nombre: 'Estudio Jurídico Pástor & Asociados',
     ubicacion: 'Guayaquil, Guayas, Ecuador',
-    direccion:
-      'Chimborazo 111 y 9 de Octubre, Edificio «El Morro», Piso 1, Of. 6, Guayaquil',
-    telefonos: ['2326061', '2326355'],
+    direccion: 'Dátiles 410 entre 4ta y 5ta, Urdesa Central',
+    mapaTexto: 'Ver en Google Maps',
+    mapaEnlace: 'https://maps.google.com/?q=-2.168811,-79.905937',
+    mapaEmbed: 'https://maps.google.com/maps?q=-2.168811,-79.905937&z=17&output=embed',
+    mapaTitulo: 'Mapa de la oficina en Dátiles 410, Urdesa Central, Guayaquil',
+    telefonos: ['+593 99-948-0810'],
     correo: 'rafaelpastor@estudiopastor.com',
     enlaceCorreo: 'Escribir un correo',
   },

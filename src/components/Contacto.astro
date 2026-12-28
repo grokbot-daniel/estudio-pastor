@@ -1,42 +1,61 @@
 ---
 import { sitio } from '../data/contenido.js';
+import { enlaceTelefono } from '../lib/telefono.js';
 
 const { contacto } = sitio;
+const etiquetaTelefono = contacto.telefonos.length === 1 ? 'Teléfono' : 'Teléfonos';
 ---
 
 <section class="section contacto" id="contacto" aria-labelledby="titulo-contacto">
-  <div class="wrap contacto-grid">
-    <div class="contacto-intro">
-      <p class="kicker">{contacto.antetitulo}</p>
-      <h2 id="titulo-contacto">{contacto.titulo}</h2>
-      <p class="lead prosa">{contacto.invitacion}</p>
-      <p class="contacto-accion">
-        <a class="btn btn-contacto" href={`mailto:${contacto.correo}`}>{contacto.enlaceCorreo}</a>
-      </p>
-    </div>
+  <div class="wrap">
+    <div class="contacto-grid">
+      <div class="contacto-intro">
+        <p class="kicker">{contacto.antetitulo}</p>
+        <h2 id="titulo-contacto">{contacto.titulo}</h2>
+        <p class="lead prosa">{contacto.invitacion}</p>
+        <p class="contacto-accion">
+          <a class="btn btn-contacto" href={`mailto:${contacto.correo}`}>{contacto.enlaceCorreo}</a>
+        </p>
+      </div>
 
-    <div class="contacto-datos">
-      <div>
-        <p class="dato-etiqueta">Estudio</p>
-        <p class="dato-valor">{contacto.nombre}</p>
-        <p class="dato-valor dato-secundario">{contacto.ubicacion}</p>
+      <div class="contacto-datos">
+        <div>
+          <p class="dato-etiqueta">Estudio</p>
+          <p class="dato-valor">{contacto.nombre}</p>
+          <p class="dato-valor dato-secundario">{contacto.ubicacion}</p>
+        </div>
+        <div>
+          <p class="dato-etiqueta">Dirección</p>
+          <p class="dato-valor">{contacto.direccion}</p>
+          <p class="contacto-mapa-enlace">
+            <a href={contacto.mapaEnlace} target="_blank" rel="noopener noreferrer">{contacto.mapaTexto}</a>
+          </p>
+        </div>
+        <div>
+          <p class="dato-etiqueta">{etiquetaTelefono}</p>
+          <p class="dato-valor telefonos">
+            {
+              contacto.telefonos.map((telefono) => (
+                <a href={enlaceTelefono(telefono)}>{telefono}</a>
+              ))
+            }
+          </p>
+        </div>
+        <div>
+          <p class="dato-etiqueta">Correo</p>
+          <p class="dato-valor">
+            <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a>
+          </p>
+        </div>
       </div>
-      <div>
-        <p class="dato-etiqueta">Dirección</p>
-        <p class="dato-valor">{contacto.direccion}</p>
-      </div>
-      <div>
-        <p class="dato-etiqueta">Teléfonos</p>
-        <p class="dato-valor telefonos">
-          {contacto.telefonos.map((telefono) => <a href={`tel:${telefono}`}>{telefono}</a>)}
-        </p>
-      </div>
-      <div>
-        <p class="dato-etiqueta">Correo</p>
-        <p class="dato-valor">
-          <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a>
-        </p>
-      </div>
+    </div>
+    <div class="contacto-mapa">
+      <iframe
+        src={contacto.mapaEmbed}
+        title={contacto.mapaTitulo}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
     </div>
   </div>
 </section>
